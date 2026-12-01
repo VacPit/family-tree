@@ -6,12 +6,12 @@
   <title>Семейное древо Босых</title>
   <meta name="description" content="Семейное древо семьи Босых: бабушки и дедушки, родители и дети. Учебный проект студента 2 курса специальности 09.02.07 «Информационные системы и программирование».">
   <meta name="color-scheme" content="light">
-  <meta name="theme-color" content="#F3F6FC">
+  <meta name="theme-color" content="#F6F0E3">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Семейное древо Босых">
   <meta property="og:description" content="Восемь человек, одна история. Семья Босых: старшее поколение, родители и дети.">
   <meta property="og:locale" content="ru_RU">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%232F6BEA'/%3E%3Cpath d='M16 6v9m0 0H8v4m8-4h8v4' stroke='%23FFFFFF' stroke-width='2' fill='none' stroke-linecap='round'/%3E%3Ccircle cx='16' cy='5' r='2.4' fill='%23FFFFFF'/%3E%3C/svg%3E">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%232F7A55'/%3E%3Cpath d='M16 6v9m0 0H8v4m8-4h8v4' stroke='%23FFFDF8' stroke-width='2' fill='none' stroke-linecap='round'/%3E%3Ccircle cx='16' cy='5' r='2.4' fill='%23FFFDF8'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="css/style.css">
   <script src="js/data.js" defer></script>
   <script src="js/app.js" defer></script>
@@ -24,9 +24,17 @@
   <svg class="svg-defs" aria-hidden="true" focusable="false">
     <defs>
       <linearGradient id="silhouette-fill" x1="0" y1="0" x2="0.35" y2="1">
-        <stop offset="0" stop-color="#A6B7CE"></stop>
-        <stop offset="0.55" stop-color="#7C90AC"></stop>
-        <stop offset="1" stop-color="#5C7190"></stop>
+        <stop offset="0" stop-color="#A9B7A2"></stop>
+        <stop offset="0.55" stop-color="#7C8F79"></stop>
+        <stop offset="1" stop-color="#5C715D"></stop>
+      </linearGradient>
+      <linearGradient id="branch-stroke" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#3C7A54"></stop>
+        <stop offset="1" stop-color="#93AE79"></stop>
+      </linearGradient>
+      <linearGradient id="branch-stroke-soft" x1="0" y1="0" x2="1" y2="0">
+        <stop offset="0" stop-color="#7A9C68"></stop>
+        <stop offset="1" stop-color="#3C7A54"></stop>
       </linearGradient>
     </defs>
     <symbol id="avatar-male" viewBox="0 0 200 200">
@@ -51,6 +59,23 @@
 
     <main class="page-main">
       <section class="tree-panel" aria-labelledby="tree-title">
+        <svg class="panel-sprig panel-sprig--tl" viewBox="0 0 160 160" aria-hidden="true" focusable="false">
+          <path d="M10 158C34 124 52 96 66 56" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" opacity=".7"></path>
+          <path d="M66 56C74 38 90 28 106 30C100 48 84 60 66 56Z" fill="currentColor" opacity=".55"></path>
+          <path d="M50 96C34 90 22 94 12 104C28 112 44 108 50 96Z" fill="currentColor" opacity=".4"></path>
+          <path d="M32 124C46 116 60 118 68 128C54 136 40 134 32 124Z" fill="currentColor" opacity=".45"></path>
+          <circle cx="72" cy="72" r="2" fill="currentColor" opacity=".5"></circle>
+          <circle cx="44" cy="110" r="1.7" fill="currentColor" opacity=".45"></circle>
+        </svg>
+        <svg class="panel-sprig panel-sprig--br" viewBox="0 0 160 160" aria-hidden="true" focusable="false">
+          <path d="M10 158C34 124 52 96 66 56" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" opacity=".7"></path>
+          <path d="M66 56C74 38 90 28 106 30C100 48 84 60 66 56Z" fill="currentColor" opacity=".55"></path>
+          <path d="M50 96C34 90 22 94 12 104C28 112 44 108 50 96Z" fill="currentColor" opacity=".4"></path>
+          <path d="M32 124C46 116 60 118 68 128C54 136 40 134 32 124Z" fill="currentColor" opacity=".45"></path>
+          <circle cx="72" cy="72" r="2" fill="currentColor" opacity=".5"></circle>
+          <circle cx="44" cy="110" r="1.7" fill="currentColor" opacity=".45"></circle>
+        </svg>
+
         <h2 id="tree-title" class="visually-hidden">Семейное дерево</h2>
 
         <div class="tree" id="tree"></div>
