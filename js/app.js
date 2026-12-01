@@ -16,6 +16,7 @@
   var fields = {
     role: tooltip.querySelector('[data-tt="role"]'),
     name: tooltip.querySelector('[data-tt="name"]'),
+    maiden: tooltip.querySelector('[data-tt="maiden"]'),
     meta: tooltip.querySelector('[data-tt="meta"]'),
     bio: tooltip.querySelector('[data-tt="bio"]')
   };
@@ -90,12 +91,16 @@
       return "";
     }
 
+    var maiden = person.maidenName
+      ? '<span class="person__maiden">урожд. ' + escapeHtml(person.maidenName) + "</span>"
+      : "";
+
     return [
       '<button class="person" type="button"',
       ' data-person="' + escapeHtml(id) + '"',
       ' data-tone="' + escapeHtml(person.tone || "self") + '"',
       ' style="--i:' + index + '"',
-      ' aria-label="' + escapeHtml(person.fullName + ". " + person.role) + '"',
+      ' aria-label="' + escapeHtml(person.fullName + ". " + (person.roleFull || person.role)) + '"',
       ' aria-describedby="person-tooltip">',
       '<span class="person__portrait" aria-hidden="true">',
       '<svg viewBox="0 0 200 200" focusable="false">',
@@ -106,22 +111,42 @@
       '<span class="person__surname">' + escapeHtml(person.surname) + "</span>",
       '<span class="person__given">' + escapeHtml(person.given) + "</span>",
       '<span class="person__patronymic">' + escapeHtml(person.patronymic) + "</span>",
+      maiden,
       "</button>"
     ].join("");
   }
 
+  function coupleMarkup(label, firstId, secondId, baseIndex) {
+    return [
+      '<div class="couple">',
+      '<p class="couple__label">' + escapeHtml(label) + "</p>",
+      '<div class="couple__pair">',
+      cardMarkup(firstId, baseIndex),
+      '<span class="bond" aria-hidden="true"></span>',
+      cardMarkup(secondId, baseIndex + 1),
+      "</div>",
+      "</div>"
+    ].join("");
+  }
+
   tree.innerHTML = [
+    '<div class="row row--grandparents">',
+    coupleMarkup("Родители мамы", "grandpaM", "grandmaM", 0),
+    coupleMarkup("Родители папы", "grandpaD", "grandmaD", 2),
+    "</div>",
     '<div class="row row--parents">',
-    cardMarkup("mom", 0),
+    '<span class="stub stub--a" aria-hidden="true"></span>',
+    '<span class="stub stub--b" aria-hidden="true"></span>',
+    cardMarkup("mom", 4),
     '<span class="bond" aria-hidden="true"></span>',
-    cardMarkup("dad", 1),
+    cardMarkup("dad", 5),
     "</div>",
     '<div class="trunk" aria-hidden="true"></div>',
     '<div class="row row--children">',
-    '<span class="stub" aria-hidden="true"></span>',
-    '<span class="stub" aria-hidden="true"></span>',
-    cardMarkup("ivan", 2),
-    cardMarkup("sister", 3),
+    '<span class="stub stub--a" aria-hidden="true"></span>',
+    '<span class="stub stub--b" aria-hidden="true"></span>',
+    cardMarkup("ivan", 6),
+    cardMarkup("sister", 7),
     "</div>"
   ].join("");
 
@@ -154,8 +179,17 @@
   }
 
   function fillTooltip(person) {
-    fields.role.textContent = person.role;
+    fields.role.textContent = person.roleFull || person.role;
     fields.name.textContent = person.fullName;
+
+    if (person.maidenName) {
+      fields.maiden.textContent = "урождённая " + person.maidenName;
+      fields.maiden.hidden = false;
+    } else {
+      fields.maiden.textContent = "";
+      fields.maiden.hidden = true;
+    }
+
     fields.meta.textContent = formatDate(person.born) + " · " + yearsLabel(ageOf(person.born));
     fields.bio.textContent = person.occupation + ". " + person.bio;
     tooltip.setAttribute("data-tone", person.tone || "self");
@@ -181,8 +215,6 @@
     tooltip.classList.remove("is-visible");
     tooltip.setAttribute("aria-hidden", "true");
   }
-
-  var rafId = 0;
 
   function onScrollOrResize() {
     if (!activeCard || rafId) {

@@ -10,12 +10,76 @@ window.FAMILY = {
   },
 
   people: {
+    /* --- Старшее поколение по маминой линии (Власенко) --- */
+
+    grandpaM: {
+      fullName: "Власенко Евгений Петрович",
+      surname: "Власенко",
+      given: "Евгений",
+      patronymic: "Петрович",
+      role: "Дедушка",
+      roleFull: "Дедушка по маме",
+      tone: "rose",
+      gender: "male",
+      born: "1954-05-12",
+      occupation: "На пенсии",
+      bio: "В прошлом — водитель. Дедушка по маминой линии, хранитель семейных историй."
+    },
+
+    grandmaM: {
+      fullName: "Власенко Валентина Ивановна",
+      surname: "Власенко",
+      given: "Валентина",
+      patronymic: "Ивановна",
+      role: "Бабушка",
+      roleFull: "Бабушка по маме",
+      tone: "rose",
+      gender: "female",
+      born: "1957-11-03",
+      occupation: "На пенсии",
+      bio: "В прошлом — учитель. Бабушка по маминой линии, любит собирать всю семью за одним столом."
+    },
+
+    /* --- Старшее поколение по папиной линии (Босых) --- */
+
+    grandpaD: {
+      fullName: "Босых Владимир Андреевич",
+      surname: "Босых",
+      given: "Владимир",
+      patronymic: "Андреевич",
+      role: "Дедушка",
+      roleFull: "Дедушка по папе",
+      tone: "teal",
+      gender: "male",
+      born: "1949-02-21",
+      occupation: "На пенсии",
+      bio: "В прошлом — инженер. Дедушка по папиной линии, увлекается техникой и рыбалкой."
+    },
+
+    grandmaD: {
+      fullName: "Босых Нина Петровна",
+      surname: "Босых",
+      given: "Нина",
+      patronymic: "Петровна",
+      role: "Бабушка",
+      roleFull: "Бабушка по папе",
+      tone: "teal",
+      gender: "female",
+      born: "1952-08-08",
+      occupation: "На пенсии",
+      bio: "В прошлом — медицинская сестра. Бабушка по папиной линии, печёт лучшие пироги в семье."
+    },
+
+    /* --- Родители --- */
+
     mom: {
       fullName: "Босых Елена Евгеньевна",
       surname: "Босых",
       given: "Елена",
       patronymic: "Евгеньевна",
+      maidenName: "Власенко",
       role: "Мама",
+      roleFull: "Мама",
       tone: "rose",
       gender: "female",
       born: "1982-09-17",
@@ -29,6 +93,7 @@ window.FAMILY = {
       given: "Андрей",
       patronymic: "Владимирович",
       role: "Папа",
+      roleFull: "Папа",
       tone: "teal",
       gender: "male",
       born: "1976-04-19",
@@ -36,12 +101,15 @@ window.FAMILY = {
       bio: "Добрый и отзывчивый отец. Имеет два образования, в прошлом — сотрудник правоохранительных органов."
     },
 
+    /* --- Дети --- */
+
     ivan: {
       fullName: "Босых Иван Андреевич",
       surname: "Босых",
       given: "Иван",
       patronymic: "Андреевич",
       role: "Я",
+      roleFull: "Автор проекта",
       tone: "self",
       gender: "male",
       born: "2009-06-20",
@@ -55,6 +123,7 @@ window.FAMILY = {
       given: "Александра",
       patronymic: "Андреевна",
       role: "Сестра",
+      roleFull: "Младшая сестра",
       tone: "violet",
       gender: "female",
       born: "2014-01-12",
