@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Семейное древо Босых</title>
+  <meta name="description" content="Семейное древо семьи Босых: Иван, Елена, Андрей и Александра. Учебный проект студента 2 курса специальности 09.02.07 «Информационные системы и программирование».">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#0E1116">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Семейное древо Босых">
+  <meta property="og:description" content="Четыре человека, одна история. Иван, Елена, Андрей и Александра Босых.">
+  <meta property="og:locale" content="ru_RU">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230E1116'/%3E%3Cpath d='M16 6v9m0 0H8v4m8-4h8v4' stroke='%234690FF' stroke-width='2' fill='none' stroke-linecap='round'/%3E%3Ccircle cx='16' cy='5' r='2.4' fill='%234690FF'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/data.js" defer></script>
+  <script src="js/app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#tree">Перейти к дереву</a>
+
+  <div class="backdrop" aria-hidden="true"></div>
+
+  <svg class="svg-defs" aria-hidden="true" focusable="false">
+    <defs>
+      <linearGradient id="silhouette-fill" x1="0" y1="0" x2="0.35" y2="1">
+        <stop offset="0" stop-color="#8294AF"></stop>
+        <stop offset="0.55" stop-color="#4C5A70"></stop>
+        <stop offset="1" stop-color="#28323F"></stop>
+      </linearGradient>
+    </defs>
+    <symbol id="avatar-male" viewBox="0 0 200 200">
+      <path d="M24 200c0-42 34-70 76-70s76 28 76 70z" fill="url(#silhouette-fill)"></path>
+      <rect x="84" y="96" width="32" height="30" rx="12" fill="url(#silhouette-fill)"></rect>
+      <circle cx="100" cy="76" r="35" fill="url(#silhouette-fill)"></circle>
+    </symbol>
+    <symbol id="avatar-female" viewBox="0 0 200 200">
+      <path d="M40 200c0-38 28-64 60-64s60 26 60 64z" fill="url(#silhouette-fill)"></path>
+      <rect x="88" y="98" width="24" height="40" rx="12" fill="url(#silhouette-fill)"></rect>
+      <circle cx="100" cy="74" r="32" fill="url(#silhouette-fill)"></circle>
+      <path d="M62 78c0-26 16-44 38-44s38 18 38 44c0 16 2 28 8 40-8 6-18 2-24-6-6 8-14 12-22 12s-16-4-22-12c-6 8-16 12-24 6 6-12 8-24 8-40z" fill="url(#silhouette-fill)"></path>
+    </symbol>
+  </svg>
+
+  <div class="page">
+    <header class="page-header">
+      <p class="eyebrow"><span class="eyebrow__line" aria-hidden="true"></span>Семейный архив<span class="eyebrow__line" aria-hidden="true"></span></p>
+      <h1 class="page-title">Семейное древо <span class="page-title__name">Босых</span></h1>
+      <p class="page-lead">Четыре человека, одна история. Наведите курсор на имя — или коснитесь его, — чтобы узнать больше.</p>
+    </header>
+
+    <main class="page-main">
+      <section class="tree-panel" aria-labelledby="tree-title">
+        <h2 id="tree-title" class="visually-hidden">Семейное дерево</h2>
+
+        <div class="tree" id="tree"></div>
+
+        <p class="tree-hint"><span class="tree-hint__dot" aria-hidden="true"></span>Подробности — при наведении или касании карточки</p>
+
+        <noscript>
+          <p class="noscript">Для отображения дерева нужен JavaScript. Состав семьи: Босых Иван Андреевич, Босых Елена Евгеньевна, Босых Андрей Владимирович, Босых Александра Андреевна.</p>
+        </noscript>
+      </section>
+    </main>
+
+    <footer class="page-footer">
+      <p class="signature">
+        Выполнил: <strong>Босых Иван Андреевич</strong><br>
+        <span class="signature__meta">2 курс · специальность 09.02.07 «Информационные системы и программирование»</span>
+      </p>
+      <p class="footer-note">Учебный проект. Даты рождения и возраст рассчитываются автоматически.</p>
+    </footer>
+  </div>
+
+  <div class="tooltip" id="person-tooltip" role="tooltip" aria-hidden="true">
+    <p class="tooltip__role"><span class="tooltip__dot" aria-hidden="true"></span><span data-tt="role"></span></p>
+    <h3 class="tooltip__name" data-tt="name"></h3>
+    <p class="tooltip__meta" data-tt="meta"></p>
+    <p class="tooltip__bio" data-tt="bio"></p>
+  </div>
+</body>
+</html>
